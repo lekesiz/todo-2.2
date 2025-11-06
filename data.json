@@ -1,0 +1,48 @@
+{
+  "priorities": [
+    {
+      "id": 1,
+      "label": "Importante",
+      "color": "#ef4444"
+    },
+    {
+      "id": 2,
+      "label": "Moyenne",
+      "color": "#f59e0b"
+    },
+    {
+      "id": 3,
+      "label": "Peu importante",
+      "color": "#10b981"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Terminer le projet To-Do List",
+      "description": "Compléter toutes les étapes du projet Front-End",
+      "priority_id": 1,
+      "date": "2025-11-10",
+      "status": "active",
+      "created_at": "2025-11-06T16:00:00Z"
+    },
+    {
+      "id": 2,
+      "title": "Réviser le cours JavaScript",
+      "description": "Revoir les chapitres sur les API et LocalStorage",
+      "priority_id": 2,
+      "date": "2025-11-08",
+      "status": "active",
+      "created_at": "2025-11-06T16:05:00Z"
+    },
+    {
+      "id": 3,
+      "title": "Préparer la présentation Git",
+      "description": "Finaliser le tutoriel et les exemples pratiques",
+      "priority_id": 1,
+      "date": "2025-11-09",
+      "status": "active",
+      "created_at": "2025-11-06T16:10:00Z"
+    }
+  ]
+}

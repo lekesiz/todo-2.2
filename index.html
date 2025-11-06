@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List - Application Front-End</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+        <div class="container">
+            <h1>📝 To-Do List</h1>
+            <p>Gérez vos tâches avec LocalStorage</p>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="container">
+        <div class="app-layout">
+            <!-- Section Formulaire -->
+            <section class="form-section">
+                <h2>Nouvelle Tâche</h2>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="title">Titre *</label>
+                        <input type="text" id="title" name="title" placeholder="Entrez le titre de la tâche" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="3" placeholder="Décrivez la tâche (optionnel)"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="priority">Priorité *</label>
+                            <select id="priority" name="priority" required>
+                                <option value="">Sélectionnez une priorité</option>
+                                <!-- Options générées dynamiquement par JavaScript -->
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Date d'échéance *</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        ➕ Ajouter la tâche
+                    </button>
+                </form>
+            </section>
+
+            <!-- Section Liste des tâches -->
+            <section class="tasks-section">
+                <div class="tasks-header">
+                    <h2>Mes Tâches</h2>
+                    <div class="tasks-controls">
+                        <select id="filterStatus" class="control-select">
+                            <option value="all">Toutes</option>
+                            <option value="active">Actives</option>
+                            <option value="completed">Terminées</option>
+                        </select>
+
+                        <select id="sortBy" class="control-select">
+                            <option value="date">Trier par date</option>
+                            <option value="priority">Trier par priorité</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="tasksList" class="tasks-list">
+                    <!-- Les tâches seront générées dynamiquement par JavaScript -->
+                </div>
+
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <p>📋 Aucune tâche pour le moment</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="container">
+            <p>Application Front-End développée avec HTML, CSS, JavaScript et LocalStorage API</p>
+            <p>Projet réalisé dans le cadre du cours de développement web - Université de Strasbourg</p>
+        </div>
+    </footer>
+
+    <!-- Modale de confirmation de suppression -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3>Supprimer la tâche ?</h3>
+            <p>Cette action est irréversible. La tâche sera définitivement supprimée.</p>
+            <div class="modal-actions">
+                <button id="cancelDelete" class="btn btn-secondary">Annuler</button>
+                <button id="confirmDelete" class="btn btn-danger">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Script JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
